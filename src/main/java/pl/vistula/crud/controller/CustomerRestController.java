@@ -17,6 +17,7 @@ import pl.vistula.crud.service.CustomerService;
 
 import java.net.URI;
 import java.util.List;
+import java.util.Map;
 
 /**
  * REST API for customers. All responses are JSON.
@@ -72,4 +73,12 @@ public class CustomerRestController {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
+    @GetMapping("/statistics")
+    public Map<String, Object> getStatistics() {
+        return Map.of(
+                "totalCustomers", service.count(),
+                "contributorStudentId", "73497"
+        );
+    }
+
 }
