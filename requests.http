@@ -1,0 +1,58 @@
+### IntelliJ IDEA HTTP Client - open this file and click the green ▶ next to a request.
+### Start the application first (FirstJavaCrudRestApplication).
+
+@baseUrl = http://localhost:8080
+
+### 1. Application info
+GET {{baseUrl}}/api/info
+
+### 2. Get all customers
+GET {{baseUrl}}/api/customers
+
+### 3. Get customer by ID
+GET {{baseUrl}}/api/customers/1
+
+### 4. Filter customers by name
+GET {{baseUrl}}/api/customers?name=John
+
+### 5. Create a customer -> 201 Created
+POST {{baseUrl}}/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "Jan",
+  "lastName": "Nowak",
+  "email": "jan.nowak@example.com"
+}
+
+### 6. Update a customer -> 200 OK
+PUT {{baseUrl}}/api/customers/1
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Smith-Updated",
+  "email": "john.updated@example.com"
+}
+
+### 7. Delete a customer -> 204 No Content
+DELETE {{baseUrl}}/api/customers/2
+
+### 8. Error: customer does not exist -> 404 Not Found
+GET {{baseUrl}}/api/customers/999
+
+### 9. Error: invalid data -> 400 Bad Request
+POST {{baseUrl}}/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "Nowak",
+  "email": "not-an-email"
+}
+
+### 10. Error: invalid ID format -> 400 Bad Request
+GET {{baseUrl}}/api/customers/abc
+
+### 11. Statistics (added by my partner through a Pull Request)
+GET {{baseUrl}}/api/customers/statistics

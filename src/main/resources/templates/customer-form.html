@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<main>
+    <h1 th:text="${customer.id == null} ? 'Add customer' : 'Edit customer'">Customer</h1>
+
+    <form th:action="@{/customers/save}" th:object="${customer}" method="post" class="form">
+        <input type="hidden" th:field="*{id}">
+
+        <label>First name
+            <input type="text" th:field="*{firstName}">
+        </label>
+        <span class="error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span>
+
+        <label>Last name
+            <input type="text" th:field="*{lastName}">
+        </label>
+        <span class="error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span>
+
+        <label>Email
+            <input type="text" th:field="*{email}">
+        </label>
+        <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+
+        <div class="toolbar">
+            <button type="submit">Save</button>
+            <a th:href="@{/customers}">Cancel</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>
