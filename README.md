@@ -101,7 +101,7 @@ Base URL: `http://localhost:8080`. All requests and responses use `application/j
 | PUT | `/api/customers/{id}` | Update a customer | 200 OK | 400 Bad Request, 404 Not Found |
 | DELETE | `/api/customers/{id}` | Delete a customer | 204 No Content | 404 Not Found |
 | GET | `/api/info` | Application info (no authentication) | 200 OK | – |
-| GET | `/api/customers/statistics` | Number of customers (added by my partner, see Pull Requests) | 200 OK | – |
+| GET | `/api/customers/statistics` | Number of customers (added by my partner, student 73497, see Pull Requests) | 200 OK | – |
 
 ### Customer JSON
 
@@ -219,7 +219,7 @@ curl -i http://localhost:8080/api/info
 curl -i http://localhost:8080/api/customers/statistics
 ```
 ```json
-{"totalCustomers": 3, "contributorStudentId": "PARTNER_ID"}
+{"totalCustomers": 3, "contributorStudentId": "73497"}
 ```
 
 ---
@@ -228,8 +228,8 @@ curl -i http://localhost:8080/api/customers/statistics
 
 | | Link |
 |---|------|
-| Partner's PR merged into this repository (`GET /api/customers/statistics`) | https://github.com/vistula-team-project-71485/First-Java-CRUD-REST/pull/1 |
-| My PR merged into my partner's repository | https://github.com/PARTNER_USERNAME/First-Java-CRUD-REST/pull/1 |
+| Partner's PR merged into this repository (`GET /api/customers/statistics`, by student 73497) | https://github.com/vistula-team-project-71485/First-Java-CRUD-REST/pull/1 |
+| My PR merged into my partner's repository (`GET /api/customers/statistics`) | https://github.com/vistula-team-project-73497/First-Java-CRUD-REST/pull/1 |
 
 ## Screenshots
 
@@ -247,5 +247,4 @@ All screenshots are in the [`doc`](doc) folder.
 | Error 404 | ![](doc/08-error-404.png) |
 | Error 400 | ![](doc/09-error-400.png) |
 | /api/info | ![](doc/10-info.png) |
-| Statistics | ![](doc/11-statistics.png) |
 | Tests | ![](doc/12-tests.png) |
